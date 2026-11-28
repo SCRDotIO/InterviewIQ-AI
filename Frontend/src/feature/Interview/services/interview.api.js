@@ -89,11 +89,27 @@ export const getAllInterviewReports = async () =>{
  */
 export async function generateResumePdf({ interviewId }) {
 
-    const response = await api.post(`/api/interview/resume/pdf/${interviewId}`, null,
-        {
-            responseType: 'blob'
-        }
-    );
+    try {
+        
+        const response = await api.get(`/api/interview/resume/pdf/${interviewId}`, null,
+            {
+                responseType: "blob",
+                withCredentials: true,
+            }
+        );
+    
+        return response.data;
 
-    return response.data;
+    } catch (error) {
+
+    if (error.response?.data instanceof Blob) {
+        const errorText = await error.response.data.text();
+        console.error("Backend error:", errorText);
+    } else {
+        console.error("Download error:", error);
+    }
+
+    throw error;
+    }
+
 }

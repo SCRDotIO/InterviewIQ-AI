@@ -98,32 +98,32 @@ export const useInterview = () =>{
 
 
     const getResumePdf = async ({ interviewId }) => {
-
-
-        setLoading(true);
-    
         try {
             const pdfBlob = await generateResumePdf({ interviewId });
     
-            const url = window.URL.createObjectURL(pdfBlob);
+            const url = window.URL.createObjectURL( new Blob([pdfBlob], { type: "application/pdf" }));
     
-            const link = document.createElement('a');
+            const link = document.createElement("a");
             link.href = url;
-             
             link.download = `resume_${interviewId}.pdf`;
     
             document.body.appendChild(link);
             link.click();
             link.remove();
     
-            window.URL.revokeObjectURL(url);
+            setTimeout(() => {
+                window.URL.revokeObjectURL(url);
+            }, 1000);
     
         } catch (error) {
-            console.error('Resume PDF download failed:', error);
-            throw error;
+            console.error("Resume PDF download failed:", error);
     
-        } finally {
-            setLoading(false);
+            if (error.response?.data instanceof Blob) {
+                const errorMessage = await error.response.data.text();
+                console.error("Backend response:", errorMessage);
+            }
+    
+            throw error;
         }
     };
 

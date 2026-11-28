@@ -2,6 +2,7 @@ const userModel = require('../model/user.model');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const tokenBlacklistModel = require('../model/tokenBlackListing.model')
+const { sendEmail } = require('../services/email.service');
 
 
 
@@ -64,6 +65,42 @@ async function registerController(req , res) {
     const token = await jwt.sign({id : user._id , userName : user.userName , email: user.email} , process.env.jwt_SECRET , {expiresIn : '1d'})
 
     res.cookie('token' , token);
+
+
+            // Send registration welcome email
+            
+            try {
+                await sendEmail({
+                    to: user.email,
+                    subject: "Welcome to InterviewIQ AI!",
+                    html: `
+                        <div style="font-family: Arial, sans-serif; padding: 20px;">
+                            <h1 style="color: #2563eb;">
+                                Welcome to InterviewIQ AI!
+                            </h1>
+    
+                            <h2>Hello ${user.userName}!</h2>
+    
+                            <p>
+                                Thank you for joining InterviewIQ AI.
+                                Your account has been successfully created.
+                            </p>
+    
+                            <p>
+                                Start preparing for your interviews
+                                and improve your career opportunities
+                                with AI-powered insights.
+                            </p>
+    
+                            <h3>Best regards,</h3>
+                            <p>InterviewIQ AI Team</p>
+                        </div>
+                    `
+                });
+    
+            } catch (emailError) {
+                console.error("Welcome email could not be sent:", emailError);
+            }
 
 
     return res.status(201).json({

@@ -3,7 +3,7 @@ const { GoogleGenAI } = require("@google/genai");
 const { z } = require('zod');
 // const { zodToJsonSchema } = require('zod-to-json-schema');
 const puppeteer = require('puppeteer');
-const fs = require('fs');
+
 
 
 
@@ -294,9 +294,7 @@ async function generateResumePdf({ resume , selfDescription , jobDescription }) 
 
 async function PuppeteerHtmlToPdf(html) {
 
-    const browser = await puppeteer.launch({
-        headless: true
-    });
+    const browser = await puppeteer.launch({headless: true});
 
     try {
 
@@ -323,6 +321,8 @@ async function PuppeteerHtmlToPdf(html) {
         await browser.close();
     }
 }
+
+
 
 
 async function CreateResumePdf({ resume , selfDescription , jobDescription }) {
