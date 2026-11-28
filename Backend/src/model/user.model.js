@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 
-const userSchema = mongoose.Schema({
+const userSchema = new mongoose.Schema({
     userName : {
         type : String,
         unique : [true , 'This userName has already been taken'],
@@ -17,7 +17,7 @@ const userSchema = mongoose.Schema({
         unique : [true , 'This password has already been taken'],
         required : [true , 'Password can not be Empty'],
     }
-});
+} , {timestamps : true});
 
 
 const userModel = mongoose.model('user' , userSchema);

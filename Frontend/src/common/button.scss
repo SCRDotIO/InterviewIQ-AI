@@ -1,0 +1,29 @@
+$accent: #8b5cf6;
+$accent-hover: #7c3aed;
+
+.button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  
+
+  &.primary-button {
+    color: #fff;
+    background: linear-gradient(135deg, $accent, $accent-hover);
+  
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+    }
+  
+    &:active {
+      transform: scale(0.99);
+      box-shadow: 0 3px 10px rgba(139, 92, 246, 0.2);
+    }
+  }
+}
